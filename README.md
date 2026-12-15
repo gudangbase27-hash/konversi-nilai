@@ -14,7 +14,9 @@ Aplikasi web untuk mengkalibrasi nilai siswa secara proporsional, lengkap dengan
 - Beberapa sesi/kelas tersimpan lokal
 - Undo/redo, validasi data, cadangan dan pulihkan JSON
 - Laporan cetak/PDF
-- Tema gelap dan terang
+- Tema gelap dan terang (awal mengikuti pengaturan sistem)
+- Tombol **Panduan Langkah** di pojok kanan atas: alur lengkap 7 langkah mengerjakan nilai
+- Tampilan ramah HP: tabel dengan kolom No+Nama tetap terlihat, hasil konversi langsung tampak
 - PWA: dapat ditambahkan ke layar utama dan dibuka kembali saat koneksi terputus setelah kunjungan pertama
 
 ## Rumus
@@ -52,6 +54,7 @@ konversi-nilai/
 │   └── styles.css
 ├── js/
 │   ├── app.js
+│   ├── theme-init.js
 │   ├── pwa.js
 │   └── vendor/
 │       └── xlsx.full.min.js
@@ -98,3 +101,5 @@ Bila di masa depan data harus tersinkron otomatis antarperangkat dengan akun pen
 ## Kredit
 
 Konversi Nilai oleh Mahe Studio. Pustaka Excel SheetJS digunakan sesuai lisensinya; lihat [`licenses/PIHAK-KETIGA.md`](licenses/PIHAK-KETIGA.md).
+
+Logo aplikasi: "Gigi Kalibrasi" — roda gigi brass dengan batang nilai naik di tile emerald (v1.1.1).

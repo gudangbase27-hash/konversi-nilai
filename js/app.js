@@ -31,7 +31,9 @@ function newSession(name){
   return {id:uid(), name:name||"Sesi 1", autoName:!name,
     identity:{mapel:"",kelas:"",semester:""}, params:defaultParams(), rows:[], sample:false};
 }
-var state = {sessions:[newSession()], activeId:null, theme:"dark"};
+var state = {sessions:[newSession()], activeId:null,
+  theme:document.documentElement.dataset.theme==="light" ? "light" : "dark"};
+var themeChosen = false;
 state.activeId = state.sessions[0].id;
 var simValue = 50, warningDismissed = false, chartOpen = true;
 var undoStack = [], redoStack = [], lastHistoryAt = 0, lastHistoryLabel = "";
@@ -49,11 +51,12 @@ function save(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({
       sessions:state.sessions, activeId:state.activeId, theme:state.theme,
+      themeChosen:themeChosen,
       themeStyle:THEME_STYLE, savedAt:Date.now()
     }));
     var t = new Date();
     $("savedText").textContent = "Tersimpan otomatis di browser ini • " +
-      t.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).replace(/:/g,".");
+      t.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(/:/g,".");
   }catch(e){
     $("savedText").textContent = "Penyimpanan lokal tidak tersedia di browser ini";
   }
@@ -93,10 +96,13 @@ function load(){
     if (!sessions.length) return;
     state.sessions = sessions;
     state.activeId = sessions.some(function(s){return s.id===data.activeId;}) ? data.activeId : sessions[0].id;
-    /* Pilihan tema dari tampilan lama tidak dibawa ke gaya baru: mulai dari
-       tema gelap zamrud–kuningan, tetapi sesi dan data lokal tetap dibaca. */
-    state.theme = data.themeStyle===THEME_STYLE &&
-      (data.theme==="light"||data.theme==="dark") ? data.theme : "dark";
+    /* Hanya pilihan tema eksplisit yang dipertahankan; tanpa itu tema
+       mengikuti pengaturan sistem (termasuk simpanan lama yang belum
+       pernah memilih tema secara eksplisit). */
+    if (data.themeStyle===THEME_STYLE && data.themeChosen===true &&
+        (data.theme==="light"||data.theme==="dark")){
+      state.theme = data.theme; themeChosen = true;
+    }
   }catch(e){/* data rusak: mulai bersih, jangan menimpa diam-diam */}
 }
 
@@ -219,7 +225,28 @@ function closeModal(val){
 $("modalOk").addEventListener("click",function(){closeModal(true);});
 $("modalCancel").addEventListener("click",function(){closeModal(false);});
 $("overlay").addEventListener("click",function(e){if(e.target===this)closeModal(false);});
+/* ================= panduan langkah ================= */
+function openGuide(){
+  var p = active().params, info = levelInfo(p.level);
+  $("guideParams").innerHTML =
+    "<b>Parameter aktif sesi ini:</b> Level "+p.level+" ("+info.name+") • Nilai Dasar "+info.dasar+
+    " • Batas "+fmtAuto(p.min)+"–"+fmtAuto(p.max)+" • KKM "+fmtAuto(p.kkm)+
+    ". Langkah di bawah mengikuti parameter tersebut.";
+  $("guideOverlay").classList.add("show");
+  $("btnGuide").setAttribute("aria-expanded","true");
+  $("btnGuideClose").focus();
+}
+function closeGuide(){
+  $("guideOverlay").classList.remove("show");
+  $("btnGuide").setAttribute("aria-expanded","false");
+  $("btnGuide").focus();
+}
+$("btnGuide").addEventListener("click", openGuide);
+$("btnGuideClose").addEventListener("click", closeGuide);
+$("btnGuideDone").addEventListener("click", closeGuide);
+$("guideOverlay").addEventListener("click",function(e){if(e.target===this)closeGuide();});
 document.addEventListener("keydown",function(e){
+  if (e.key==="Escape" && $("guideOverlay").classList.contains("show")){ closeGuide(); return; }
   if (e.key==="Escape" && $("overlay").classList.contains("show")) closeModal(false);
   var tag = (document.activeElement&&document.activeElement.tagName)||"";
   var editing = ["INPUT","TEXTAREA","SELECT"].indexOf(tag)>=0;
@@ -289,6 +316,15 @@ function renderSim(){
 function pct(part, total){return total?Math.round(part/total*1000)/10:0;}
 function renderStats(){
   var s = active(), p = s.params, infos = validInfos(s), n = infos.length;
+  /* Keadaan kosong: statistik/KKM/grafik diringkas agar tabel naik, dan
+     satu-satunya CTA utama adalah Impor; setelah ada data valid, CTA
+     utama berpindah ke Unduh Excel. */
+  document.body.classList.toggle("no-data", !n);
+  $("btnImport").className = "btn small" + (n ? "" : " primary");
+  $("btnExport").className = "btn small" + (n ? " primary" : " ghost");
+  $("btnExport").disabled = !n;
+  $("btnCopy").disabled = !n;
+  $("btnPrint").disabled = !n;
   $("statCount").textContent = n+" siswa";
   $("statCountD").textContent = n? "Data valid siap dikonversi" : "Siap diisi data nilai";
   if (!n){
@@ -333,13 +369,19 @@ function renderChart(){
   var infos = validInfos(active());
   var area = $("chartArea");
   if (!infos.length){
+    $("chartSummary").textContent = "Belum ada data nilai valid untuk digambarkan.";
     area.innerHTML = '<div class="empty-note">Grafik akan muncul setelah ada data nilai yang valid.</div>';
     return;
   }
   var countsA = BINS.map(function(b){return infos.filter(function(i){return b.test(i.score);}).length;});
   var countsF = BINS.map(function(b){return infos.filter(function(i){return b.test(i.calc.final);}).length;});
   var max = Math.max.apply(null, countsA.concat(countsF).concat([1]));
-  var html = '<div class="bars" role="img" aria-label="Histogram distribusi nilai asli dan hasil konversi">';
+  $("chartSummary").textContent = "Distribusi " + infos.length + " siswa. " +
+    BINS.map(function(b,i){
+      return "Rentang " + b.label + ": nilai asli " + countsA[i] +
+             ", hasil konversi " + countsF[i];
+    }).join("; ") + ".";
+  var html = '<div class="bars" aria-hidden="true">';
   BINS.forEach(function(b,i){
     html += '<div class="bin"><div class="pair">'+
       '<div class="barwrap"><span class="n">'+(countsA[i]||"")+'</span>'+
@@ -348,7 +390,7 @@ function renderChart(){
       '<div class="bar hasil" style="height:'+(countsF[i]/max*100)+'%"></div></div>'+
       "</div></div>";
   });
-  html += '</div><div class="binlabels">'+BINS.map(function(b){return "<span>"+b.label+"</span>";}).join("")+"</div>";
+  html += '</div><div class="binlabels" aria-hidden="true">'+BINS.map(function(b){return "<span>"+b.label+"</span>";}).join("")+"</div>";
   area.innerHTML = html;
 }
 function displayInfos(){
@@ -397,7 +439,7 @@ function renderTable(){
     }
     var notes = "";
     if (!i.nameOk) notes += '<span class="subnote" style="color:var(--red)">Nama masih kosong</span>';
-    if (isDup) notes += '<span class="subnote dup">⚠ Nama duplikat</span>';
+    if (isDup) notes += '<span class="subnote dup">Nama duplikat</span>';
     var scoreNote = "";
     if (String(r.score).trim()==="") scoreNote = '<span class="subnote" style="color:var(--red)">Nilai kosong</span>';
     else if (!i.scoreOk) scoreNote = '<span class="subnote" style="color:var(--red)">Harus 0–100</span>';
@@ -411,7 +453,7 @@ function renderTable(){
       '<td class="num gain">'+gain+"</td>"+
       "<td>"+status+"</td><td>"+tuntas+"</td>"+
       '<td class="no-print"><button class="del" type="button" data-delete="'+esc(r.id)+'" '+
-        'aria-label="Hapus baris '+(i.index+1)+'">🗑</button></td></tr>';
+        'aria-label="Hapus baris '+(i.index+1)+'"><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg></button></td></tr>';
   }).join("");
   $("emptyState").style.display = s.rows.length? "none":"block";
   if (s.rows.length && !list.length){
@@ -435,7 +477,7 @@ function renderTable(){
   if (emptyName) parts.push(emptyName+" nama kosong");
   if (dupRows) parts.push(dupRows+" nama duplikat");
   $("problemSummary").textContent = parts.length
-    ? "⚠ "+problemRows+" baris bermasalah: "+parts.join(", ")+". Baris tidak valid tidak masuk statistik & ekspor."
+    ? problemRows+" baris bermasalah: "+parts.join(", ")+". Baris tidak valid tidak masuk statistik & ekspor."
     : "";
   if (focusId && focusField){
     var el = tbody.querySelector('[data-row-id="'+focusId+'"][data-field="'+focusField+'"]');
@@ -597,7 +639,6 @@ function addRow(focus){
   }
 }
 $("btnAddRow").addEventListener("click",function(){addRow();});
-$("btnAddEmpty").addEventListener("click",function(){addRow();});
 $("tbody").addEventListener("input",function(e){
   var el = e.target;
   if (!el.dataset || !el.dataset.rowId) return;
@@ -637,7 +678,6 @@ function loadSample(){
     "Ya, muat contoh").then(function(ok){ if (ok) apply(); });
 }
 $("btnSample").addEventListener("click", loadSample);
-$("btnSampleEmpty").addEventListener("click", loadSample);
 $("btnReset").addEventListener("click",function(){
   showModal("Reset sesi ini?",
     "Seluruh data siswa dan identitas pada sesi “"+active().name+"” akan dikosongkan, dan parameter kembali ke bawaan: Level 2 — Standar, batas 76–100, KKM 75, desimal Otomatis.\n\nSesi lain tidak terpengaruh, dan reset ini bisa diurungkan.",
@@ -666,19 +706,34 @@ $("btnToggleChart").addEventListener("click",function(){
 /* ================= tema & jam ================= */
 function applyTheme(){
   document.documentElement.dataset.theme = state.theme;
-  $("btnTheme").textContent = state.theme==="dark" ? "☀" : "🌙";
+  $("btnTheme").innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-' +
+    (state.theme==="dark" ? "sun" : "moon") + '"></use></svg>';
+  $("btnTheme").setAttribute("aria-label",
+    state.theme==="dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap");
 }
 $("btnTheme").addEventListener("click",function(){
   state.theme = state.theme==="dark" ? "light" : "dark";
+  themeChosen = true;
   applyTheme(); save();
 });
+if (window.matchMedia){
+  var schemeQuery = window.matchMedia("(prefers-color-scheme: light)");
+  var onSchemeChange = function(e){
+    if (themeChosen) return;
+    state.theme = e.matches ? "light" : "dark";
+    applyTheme();
+  };
+  if (schemeQuery.addEventListener) schemeQuery.addEventListener("change", onSchemeChange);
+  else if (schemeQuery.addListener) schemeQuery.addListener(onSchemeChange);
+}
 function tickClock(){
   var now = new Date();
   var date = now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  var time = now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).replace(/:/g,".");
-  $("clock").innerHTML = "📅 "+esc(date)+" &nbsp;•&nbsp; <b>"+esc(time)+"</b>";
+  var time = now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(/:/g,".");
+  $("clock").innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-calendar"></use></svg> ' +
+    esc(date)+" &nbsp;•&nbsp; <b>"+esc(time)+"</b>";
 }
-setInterval(tickClock, 1000);
+setInterval(tickClock, 30000);
 
 /* ================= unduh berkas ================= */
 function downloadBlob(blob, filename){
@@ -691,20 +746,35 @@ function downloadBlob(blob, filename){
 function safeFilename(s){
   return String(s||"").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim().slice(0,60);
 }
-function xlsxReady(){
-  if (typeof XLSX==="undefined"){
-    toast("Pustaka Excel belum termuat. Muat ulang halaman lalu coba lagi — data Anda tidak hilang.", true);
-    return false;
-  }
-  return true;
+var xlsxPromise = null;
+function ensureXlsx(){
+  if (typeof XLSX!=="undefined") return Promise.resolve(true);
+  if (xlsxPromise) return xlsxPromise;
+  xlsxPromise = new Promise(function(resolve){
+    var sc = document.createElement("script");
+    sc.src = "./js/vendor/xlsx.full.min.js?v=1.1.0";
+    sc.async = true;
+    sc.onload = function(){ resolve(typeof XLSX!=="undefined"); };
+    sc.onerror = function(){ xlsxPromise = null; sc.remove(); resolve(false); };
+    document.head.appendChild(sc);
+  }).then(function(ok){
+    if (!ok) toast("Pustaka Excel gagal dimuat. Periksa koneksi lalu coba lagi — data Anda tidak hilang.", true);
+    return ok;
+  });
+  return xlsxPromise;
 }
+["btnTemplate","btnImport","btnExport"].forEach(function(id){
+  var el = $(id);
+  el.addEventListener("pointerenter", function(){ ensureXlsx(); });
+  el.addEventListener("focus", function(){ ensureXlsx(); });
+});
 function sheetFromAoa(aoa, widths){
   var ws = XLSX.utils.aoa_to_sheet(aoa);
   ws["!cols"] = widths.map(function(w){return {wch:w};});
   return ws;
 }
-$("btnTemplate").addEventListener("click",function(){
-  if (!xlsxReady()) return;
+$("btnTemplate").addEventListener("click",async function(){
+  if (!(await ensureXlsx())) return;
   var aoa = [
     ["Konversi Nilai"],
     ["Petunjuk: isi nama siswa dan nilai asli (0–100) mulai baris di bawah judul kolom."],
@@ -725,8 +795,8 @@ function exportRows(){
   var s = active();
   return s.rows.map(function(r){return rowInfo(r,s.params);}).filter(function(i){return i.valid;});
 }
-$("btnExport").addEventListener("click",function(){
-  if (!xlsxReady()) return;
+$("btnExport").addEventListener("click",async function(){
+  if (!(await ensureXlsx())) return;
   var s = active(), p = s.params, info = levelInfo(p.level);
   var infos = exportRows();
   if (!infos.length){
@@ -870,11 +940,11 @@ function applyImported(parsed, sourceLabel, mode){
       "Ya, ganti & impor").then(function(ok){ if (ok) doApply(); });
   } else doApply();
 }
-$("btnImport").addEventListener("click",function(){
-  if (!xlsxReady()) return;
+function openImport(){
   $("importFile").value = "";
   $("importFile").click();
-});
+}
+$("btnImport").addEventListener("click", openImport);
 function parseCsvText(text){
   /* Parser CSV sederhana yang menghormati tanda kutip dan menjaga koma desimal
      Indonesia (mis. "75,5" pada CSV bertanda titik-koma) tetap utuh. */
@@ -901,7 +971,7 @@ function parseCsvText(text){
   if (cell!=="" || row.length){ row.push(cell); rows.push(row); }
   return rows;
 }
-$("importFile").addEventListener("change",function(){
+$("importFile").addEventListener("change",async function(){
   var file = this.files && this.files[0];
   if (!file) return;
   var reader = new FileReader();
@@ -920,6 +990,7 @@ $("importFile").addEventListener("change",function(){
     reader.readAsText(file);
     return;
   }
+  if (!(await ensureXlsx())) return;
   reader.onload = function(){
     try{
       var wb = XLSX.read(new Uint8Array(reader.result), {type:"array"});

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Konversi Nilai — kalibrasi nilai siswa secara proporsional dengan impor dan ekspor Excel.">
 <meta name="theme-color" content="#071711">
@@ -17,12 +17,38 @@
 <meta property="og:title" content="Konversi Nilai">
 <meta property="og:description" content="Kalibrasi nilai siswa secara proporsional dengan impor dan ekspor Excel.">
 <title>Konversi Nilai</title>
+<script src="./js/theme-init.js?v=1.1.1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/styles.css?v=1.0.0">
+<link rel="stylesheet" href="./css/styles.css?v=1.1.1">
 </head>
-<body>
+<body class="no-data">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 16.5v3M17.5 18h3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 9a8 8 0 1 1-.6 5"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4M12 17.2h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l3-8h10l3 8v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1.6 2.6h2.8L15 13h5"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/><path d="m9 8 1.4 1.4L13 6.8"/><path d="M15.5 8H17"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+<a class="skip-link" href="#daftarNilai">Lewati ke daftar nilai</a>
 <div class="wrap">
 
   <div class="printbar no-print-screen">
@@ -32,59 +58,56 @@
   </div>
 
   <header class="app no-print">
+    <div class="head-top">
     <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-          <rect x="3" y="16" width="5" height="10" rx="1.6" fill="#d8b56a"/>
-          <rect x="10.5" y="11" width="5" height="15" rx="1.6" fill="#f0c66a"/>
-          <rect x="18" y="5" width="5" height="21" rx="1.6" fill="#74dc96"/>
-          <path d="M3 13 L12 8 L20 3.5" stroke="#f5efdd" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <div class="logo" aria-hidden="true"><img src="./assets/logo.svg" alt="" width="52" height="52"></div>
       <div>
         <h1>Konversi Nilai</h1>
         <p>Kalibrasi nilai proporsional untuk guru — impor, hitung, salin, dan ekspor Excel.</p>
       </div>
     </div>
+    <button class="btn guide" id="btnGuide" type="button" aria-haspopup="dialog" aria-expanded="false"
+      aria-label="Buka panduan langkah mengerjakan nilai"><svg class="ic" aria-hidden="true"><use href="#i-guide"></use></svg>Panduan<span class="guide-word">&nbsp;Langkah</span></button>
+    </div>
     <div class="head-actions">
       <span class="clock" id="clock" aria-label="Tanggal dan jam saat ini">—</span>
-      <button class="btn small" id="btnTemplate" type="button">⬇ Template Excel</button>
-      <button class="btn small" id="btnSample" type="button">✦ Muat Contoh</button>
-      <button class="btn small danger" id="btnReset" type="button">↺ Reset</button>
-      <button class="btn icon" id="btnTheme" type="button" aria-label="Ganti tema terang atau gelap">☀</button>
+      <button class="btn small ghost" id="btnTemplate" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Template Excel</button>
+      <button class="btn small ghost" id="btnSample" type="button"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"></use></svg>Muat Contoh</button>
+      <button class="btn small ghost danger" id="btnReset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg>Reset Sesi Ini</button>
+      <button class="btn icon ghost" id="btnTheme" type="button" aria-label="Ganti ke tema terang"><svg class="ic" aria-hidden="true"><use href="#i-sun"></use></svg></button>
     </div>
   </header>
 
   <section class="sessionbar no-print" aria-label="Sesi kelas tersimpan lokal">
     <label for="sessionSelect">Sesi / Kelas</label>
     <select id="sessionSelect" aria-label="Pilih sesi kelas"></select>
-    <button class="btn small" id="btnNewSession" type="button">＋ Sesi Baru</button>
-    <button class="btn small" id="btnDupSession" type="button">⧉ Duplikat</button>
-    <button class="btn small danger" id="btnDelSession" type="button">Hapus Sesi</button>
+    <button class="btn small" id="btnNewSession" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>Sesi Baru</button>
+    <button class="btn small" id="btnDupSession" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>Duplikat</button>
     <span class="spacer"></span>
-    <button class="btn small" id="btnUndo" type="button" aria-label="Urungkan aksi terakhir">↩ Urungkan</button>
-    <button class="btn small" id="btnRedo" type="button" aria-label="Ulangi aksi">↪ Ulangi</button>
-    <button class="btn small" id="btnBackup" type="button">⬇ Cadangkan</button>
-    <button class="btn small" id="btnRestore" type="button">⬆ Pulihkan</button>
+    <button class="btn small ghost" id="btnUndo" type="button" aria-label="Urungkan aksi terakhir"><svg class="ic" aria-hidden="true"><use href="#i-undo"></use></svg>Urungkan</button>
+    <button class="btn small ghost" id="btnRedo" type="button" aria-label="Ulangi aksi"><svg class="ic" aria-hidden="true"><use href="#i-redo"></use></svg>Ulangi</button>
+    <button class="btn small ghost" id="btnBackup" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Cadangkan</button>
+    <button class="btn small ghost" id="btnRestore" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg>Pulihkan</button>
     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
     <span class="saved"><span class="dot"></span><span id="savedText">Tersimpan otomatis di browser ini</span></span>
+    <button class="btn small ghost danger" id="btnDelSession" type="button">Hapus Sesi</button>
   </section>
 
   <div class="print-only" id="printHead" style="margin-bottom:14px">
     <h1 style="margin:0;font-size:24px">Laporan Konversi Nilai</h1>
-    <p id="printMeta" style="margin:6px 0 0;line-height:1.7;font-size:13.5px"></p>
+    <p id="printMeta" style="margin:6px 0 0;line-height:1.7;font-size:var(--fs-body)"></p>
   </div>
 
   <main class="grid">
     <!-- ======= LEFT ======= -->
-    <div class="col no-print">
-      <section class="card" aria-labelledby="paramTitle">
+    <div class="col col-left no-print">
+      <section class="card param-card" aria-labelledby="paramTitle">
         <div class="card-head">
           <div>
             <h2 id="paramTitle">Parameter Konversi</h2>
             <p class="sub">Sesuaikan tingkat, batas nilai, dan KKM. Semua hasil berubah seketika.</p>
           </div>
-          <span class="pill">● Aktif</span>
+          <span class="pill"><span class="dot-live"></span>Aktif</span>
         </div>
 
         <div class="field">
@@ -93,7 +116,7 @@
           <div class="stepper">
             <button class="btn" id="levelMinus" type="button" aria-label="Turunkan level">−</button>
             <select id="levelSelect" aria-label="Pilih level kenaikan nilai"></select>
-            <button class="btn" id="levelPlus" type="button" aria-label="Naikkan level">＋</button>
+            <button class="btn" id="levelPlus" type="button" aria-label="Naikkan level">+</button>
           </div>
           <p class="hint">Semakin tinggi level, semakin besar kenaikan nilai siswa secara proporsional — nilai rendah naik paling banyak, nilai tinggi naik sedikit.</p>
         </div>
@@ -138,7 +161,7 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="simTitle">
+      <section class="card sim-card" aria-labelledby="simTitle">
         <div class="card-head">
           <div>
             <h2 id="simTitle">Simulasi Cepat</h2>
@@ -148,11 +171,11 @@
         </div>
         <div class="sim-row">
           <div>
-            <label for="simInput" style="font-size:12.5px;font-weight:800;display:block;margin-bottom:6px">Nilai Asli</label>
+            <label for="simInput" style="font-size:var(--fs-small);font-weight:800;display:block;margin-bottom:6px">Nilai Asli</label>
             <input type="number" id="simInput" min="0" max="100" step="any" inputmode="decimal" value="50">
           </div>
           <div>
-            <label for="simRange" style="font-size:12.5px;font-weight:800;display:block;margin-bottom:6px">Geser nilai</label>
+            <label for="simRange" style="font-size:var(--fs-small);font-weight:800;display:block;margin-bottom:6px">Geser nilai</label>
             <input type="range" id="simRange" min="0" max="100" step="1" value="50" aria-label="Geser nilai simulasi">
           </div>
         </div>
@@ -166,7 +189,7 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="identityTitle">
+      <section class="card identity-card" aria-labelledby="identityTitle">
         <div class="card-head">
           <div>
             <h2 id="identityTitle">Identitas Kelas</h2>
@@ -191,12 +214,12 @@
             <input type="text" id="semesterInput" placeholder="mis. Ganjil 2026/2027">
           </div>
         </div>
-        <p class="hint" style="margin-top:12px">🔒 Tanpa akun dan tanpa server: semua sesi hanya tersimpan lokal di browser/perangkat ini. Gunakan <b>Cadangkan</b> untuk memindahkan data ke perangkat lain.</p>
+        <p class="hint" style="margin-top:12px"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg>Tanpa akun dan tanpa server: semua sesi hanya tersimpan lokal di browser/perangkat ini. Gunakan <b>Cadangkan</b> untuk memindahkan data ke perangkat lain.</p>
       </section>
     </div>
 
     <!-- ======= RIGHT ======= -->
-    <div class="col">
+    <div class="col col-right">
       <section class="stats" aria-label="Statistik kelas">
         <div class="stat">
           <div class="k">Jumlah Data</div>
@@ -225,18 +248,18 @@
       </section>
 
       <section class="tuntas-strip" aria-label="Ketuntasan sebelum dan sesudah konversi">
-        <span>🎯 <b id="kkmLabel">KKM 75</b></span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg><b id="kkmLabel">KKM 75</b></span>
         <span class="before">Tuntas sebelum konversi: <b id="tuntasBefore">—</b></span>
         <span aria-hidden="true">→</span>
         <span class="after">Tuntas sesudah konversi: <b id="tuntasAfter">—</b></span>
       </section>
 
       <div class="notice no-print" id="minWarning" role="note">
-        <span>⚠️ <b>Banyak nilai menempel di batas minimum.</b> Lebih dari 40% siswa berstatus Min, sehingga perbedaan nilai asli kelompok bawah tidak terlihat pada hasil akhir. Pertimbangkan level atau batas terendah yang lebih rendah bila ingin perbedaan itu tetap tampak.</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-alert"></use></svg><span><b>Banyak nilai menempel di batas minimum.</b> Lebih dari 40% siswa berstatus Min, sehingga perbedaan nilai asli kelompok bawah tidak terlihat pada hasil akhir. Pertimbangkan level atau batas terendah yang lebih rendah bila ingin perbedaan itu tetap tampak.</span>
         <button class="btn small" id="btnDismissWarning" type="button" aria-label="Tutup catatan kewajaran">Tutup</button>
       </div>
 
-      <section class="card" aria-labelledby="chartTitle">
+      <section class="card chart-card" aria-labelledby="chartTitle">
         <div class="card-head" style="margin-bottom:4px">
           <div>
             <h2 id="chartTitle">Distribusi Nilai: Sebelum vs Sesudah</h2>
@@ -249,11 +272,12 @@
             <span><i style="background:var(--blue)"></i>Nilai Asli</span>
             <span><i style="background:var(--mint)"></i>Hasil Konversi</span>
           </div>
+          <p class="sr-only" id="chartSummary"></p>
           <div id="chartArea"></div>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="tableTitle">
+      <section class="card table-card" id="daftarNilai" tabindex="-1" aria-labelledby="tableTitle">
         <div class="card-head" style="margin-bottom:0">
           <div>
             <h2 id="tableTitle">Daftar Nilai &amp; Hasil Konversi
@@ -263,14 +287,14 @@
         </div>
 
         <div class="toolbar no-print">
-          <button class="btn violet small" id="btnImport" type="button">⬆ Impor Excel</button>
+          <button class="btn primary small" id="btnImport" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg>Impor Excel</button>
           <input type="file" id="importFile" accept=".xlsx,.xls,.csv" hidden>
-          <button class="btn small" id="btnPasteToggle" type="button" aria-expanded="false">📋 Tempel dari Excel</button>
-          <button class="btn small" id="btnCopy" type="button">⧉ Salin Hasil</button>
-          <button class="btn primary small" id="btnExport" type="button">⬇ Unduh Excel</button>
-          <button class="btn small" id="btnPrint" type="button">🖨 Cetak / PDF</button>
+          <button class="btn small ghost" id="btnPasteToggle" type="button" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"></use></svg>Tempel dari Excel</button>
+          <button class="btn small ghost" id="btnCopy" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>Salin Hasil</button>
+          <button class="btn small ghost" id="btnExport" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>Unduh Excel</button>
+          <button class="btn small ghost" id="btnPrint" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-printer"></use></svg>Cetak / PDF</button>
           <span class="grow"></span>
-          <input type="search" id="searchInput" class="grow" placeholder="🔎 Cari nama siswa…" aria-label="Cari nama siswa"
+          <input type="search" id="searchInput" class="grow" placeholder="Cari nama siswa…" aria-label="Cari nama siswa"
                  style="max-width:230px">
           <select id="sortSelect" aria-label="Urutan tampilan tabel">
             <option value="input">Urutan: sesuai input</option>
@@ -284,12 +308,12 @@
         <p class="hint no-print" style="margin:0 0 10px">Pencarian dan pengurutan hanya mengubah tampilan — ekspor tetap mengikuti urutan input.</p>
 
         <div class="paste no-print" id="pastePanel">
-          <label for="pasteText" style="font-weight:800;font-size:13.5px;display:block;margin-bottom:7px">
+          <label for="pasteText" style="font-weight:800;font-size:var(--fs-body);display:block;margin-bottom:7px">
             Tempel data dari Excel / Google Sheets</label>
           <p class="hint" style="margin:0 0 9px">Salin dua kolom <b>Nama Siswa</b> dan <b>Nilai Asli</b> di Excel, lalu tempel di sini (boleh dengan baris judul). Koma desimal seperti 75,5 diterima.</p>
           <textarea id="pasteText" rows="6" placeholder="Andi Pratama&#9;58&#10;Budi Santoso&#9;72,5&#10;Citra Lestari&#9;90"></textarea>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px">
-            <span id="pastePreview" style="font-size:13px;color:var(--muted)">Belum ada data ditempel.</span>
+            <span id="pastePreview" style="font-size:var(--fs-small);color:var(--muted)">Belum ada data ditempel.</span>
             <span class="spacer"></span>
             <select id="pasteMode" aria-label="Cara menerapkan data tempelan">
               <option value="replace">Ganti data saat ini</option>
@@ -300,6 +324,7 @@
           </div>
         </div>
 
+        <p class="scroll-hint no-print">Geser tabel ke samping untuk Kenaikan, Status, dan Ketuntasan →</p>
         <div class="tablewrap">
           <table aria-label="Tabel nilai siswa dan hasil konversi">
             <thead>
@@ -317,22 +342,15 @@
             <tbody id="tbody"></tbody>
           </table>
           <div class="empty" id="emptyState">
-            <div class="big" aria-hidden="true">🗂️</div>
+            <div class="big" aria-hidden="true"><svg class="ic empty-icon"><use href="#i-inbox"></use></svg></div>
             <h3>Belum ada data nilai</h3>
-            <p>Impor file Excel, tempel data dari Excel, tambahkan baris siswa baru, atau muat data contoh untuk mulai mengonversi nilai.</p>
-            <button class="btn violet" id="btnAddEmpty" type="button">＋ Tambah Baris Siswa</button>
-            <button class="btn" id="btnSampleEmpty" type="button">Muat Data Contoh</button>
+            <p>Gunakan <b>Impor Excel</b> atau <b>Tempel dari Excel</b> di atas, tambahkan baris siswa di bawah tabel, atau muat data contoh dari tombol di bagian atas halaman.</p>
           </div>
         </div>
 
         <div class="table-foot">
-          <button class="btn small no-print" id="btnAddRow" type="button">＋ Tambah Baris Siswa</button>
+          <button class="btn small no-print" id="btnAddRow" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>Tambah Baris Siswa</button>
           <span class="problems" id="problemSummary" role="status"></span>
-          <span class="legend-dots">
-            <span><i style="background:var(--orange)"></i>Terdongkrak (Min)</span>
-            <span><i style="background:var(--purple)"></i>Dibatasi (Max)</span>
-            <span><i style="background:var(--mint)"></i>Normal</span>
-          </span>
         </div>
       </section>
     </div>
@@ -354,10 +372,78 @@
     </div>
   </div>
 </div>
+<div class="overlay guide-overlay no-print" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal guide-modal">
+    <div class="guide-head">
+      <div>
+        <h3 id="guideTitle">Panduan Langkah Mengerjakan Nilai</h3>
+        <p>Alur lengkap dari menyiapkan kelas sampai mengambil hasil akhir.</p>
+      </div>
+      <button class="btn icon guide-close" id="btnGuideClose" type="button" aria-label="Tutup panduan"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="guide-body">
+      <p class="guide-params" id="guideParams"></p>
+      <ol class="guide-steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <h4>Siapkan sesi kelas</h4>
+            <p>Pilih sesi yang sudah ada, atau klik <span class="tag">Sesi Baru</span> untuk kelas/mata pelajaran lain. Isi <b>Identitas Kelas</b> (mata pelajaran, kelas, semester) agar ikut tercantum pada ekspor Excel dan laporan cetak.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <h4>Masukkan nilai asli siswa</h4>
+            <p>Pilih salah satu cara: <span class="tag">Impor Excel</span> untuk file .xlsx/.xls/.csv berisi kolom <b>Nama Siswa</b> dan <b>Nilai Asli</b> (unduh <span class="tag">Template Excel</span> bila belum punya formatnya), <span class="tag">Tempel dari Excel</span> untuk menyalin dua kolom dari Excel/Google Sheets, atau <span class="tag">Tambah Baris Siswa</span> untuk mengetik manual. Nilai harus 0–100; koma desimal seperti 75,5 diterima.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <h4>Atur parameter konversi</h4>
+            <p>Tentukan <b>Tingkat Kenaikan Nilai</b> (Level 1–5), <b>Batas Nilai Terendah/Tertinggi</b>, <b>KKM</b>, dan <b>Format Desimal</b>. Semua hasil berubah seketika dengan rumus terbuka: <code>Hasil mentah = Nilai Dasar + Nilai Asli × (100 − Nilai Dasar) ÷ 100</code>, lalu dibatasi antara batas terendah dan tertinggi. Nilai rendah naik paling banyak, nilai tinggi naik sedikit.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">4</span>
+          <div>
+            <h4>Uji dulu dengan Simulasi Cepat</h4>
+            <p>Geser atau ketik satu nilai asli untuk melihat hasil mentah, kenaikan, dan hasil akhirnya. Gunakan untuk memastikan level dan batas yang dipilih sudah sesuai sebelum mengolah seluruh kelas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">5</span>
+          <div>
+            <h4>Periksa hasil dan kewajarannya</h4>
+            <p>Di tabel, cek <b>Hasil Konversi</b>, <b>Kenaikan</b>, <b>Status</b> — <b>Min</b> berarti terdongkrak ke batas terendah, <b>Max</b> dibatasi di batas tertinggi, <b>Normal</b> berada dalam rentang — serta <b>Ketuntasan</b> terhadap KKM. Perbaiki baris berstatus <b>Periksa</b>, nama kosong/duplikat, dan nilai di luar 0–100; baris tidak valid tidak masuk statistik dan ekspor. Bandingkan juga statistik, ketuntasan sebelum → sesudah, dan grafik distribusi.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">6</span>
+          <div>
+            <h4>Ambil hasilnya</h4>
+            <p><span class="tag">Salin Hasil</span> untuk menempel langsung ke Excel, Google Sheets, atau e-rapor; <span class="tag">Unduh Excel</span> untuk file hasil konversi; atau <span class="tag">Cetak / PDF</span> untuk laporan. Pencarian dan pengurutan hanya mengubah tampilan — ekspor tetap mengikuti urutan input.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">7</span>
+          <div>
+            <h4>Simpan dan cadangkan</h4>
+            <p>Data tersimpan otomatis di browser/perangkat ini. Klik <span class="tag">Cadangkan</span> untuk mengunduh cadangan JSON (untuk pindah perangkat atau jaga-jaga) dan <span class="tag">Pulihkan</span> untuk memuatnya kembali. Salah langkah bisa dibatalkan dengan <span class="tag">Urungkan</span>/<span class="tag">Ulangi</span>; <span class="tag">Reset Sesi Ini</span> hanya untuk mengosongkan sesi aktif dan mengembalikan parameter bawaan.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="guide-note"><b>Baru pertama kali?</b> Klik <b>Muat Contoh</b> di bagian atas halaman untuk melihat cara kerjanya dengan 10 data fiktif — ganti dengan nilai siswa sebenarnya sebelum hasil dipakai.</p>
+    </div>
+    <div class="guide-foot">
+      <button class="btn primary" id="btnGuideDone" type="button">Mulai Mengerjakan</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script defer src="./js/vendor/xlsx.full.min.js?v=1.0.0"></script>
-<script defer src="./js/app.js?v=1.0.0"></script>
-<script defer src="./js/pwa.js?v=1.0.0"></script>
+<script src="./js/app.js?v=1.1.1"></script>
+<script src="./js/pwa.js?v=1.1.1"></script>
 </body>
 </html>

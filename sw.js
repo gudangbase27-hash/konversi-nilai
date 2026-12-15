@@ -1,14 +1,15 @@
 "use strict";
 
-const CACHE_NAME = "konversi-nilai-v1.0.0";
+const CACHE_NAME = "konversi-nilai-v1.1.1";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./css/styles.css?v=1.0.0",
-  "./js/app.js?v=1.0.0",
-  "./js/pwa.js?v=1.0.0",
-  "./js/vendor/xlsx.full.min.js?v=1.0.0",
+  "./css/styles.css?v=1.1.1",
+  "./js/theme-init.js?v=1.1.1",
+  "./js/app.js?v=1.1.1",
+  "./js/pwa.js?v=1.1.1",
   "./assets/favicon.svg",
+  "./assets/logo.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./manifest.webmanifest"
